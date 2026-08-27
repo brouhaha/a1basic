@@ -61,7 +61,7 @@ ch_cr		equ	$0d
 reset		equ	$00
 Z1d		equ	$1d
 ch		equ	$24		; cursor horizontal location
-cv		equ	$25		; cusror vertical location
+cv		equ	$25		; cursor vertical location
 lomem		equ	$4a		; lower limit of memory used by BASIC (2 bytes)
 himem		equ	$4c		; upper limit of memory used by BASIC (2 bytes)
 rnd		equ	$4e		; random number (2 bytes)
@@ -92,7 +92,7 @@ noun_stk_h_int	equ	$a0
 txtndxstk	equ	$a8		; through $c7
 text_index	equ	$c8		; index into text being tokenized (in buffer at $0200)
 leadbl		equ	$c9		; leading blanks
-pp		equ	$ca		; pointer to end fo program (2 bytes)
+pp		equ	$ca		; pointer to end of program (2 bytes)
 pv		equ	$cc		; pointer to end of variable storage (2 bytes)
 acc		equ	$ce		; (2 bytes)
 srch		equ	$d0
@@ -154,7 +154,7 @@ dsp		equ	$d0f2		; the canonical address is $d012, but due to incomplete decode, 
 
 Pe000:		jmp	cold		; BASIC cold start entry point
 
-; Get character from keybaord, return in A.
+; Get character from keyboard, return in A.
 rdkey:		lda	kbdcr		; read control register
 		bpl	rdkey		; loop if no key pressed
 		lda	kbd		; read data
@@ -186,7 +186,7 @@ nextbyte:	ldy	#$00
 		inc	p1+1
 Le034:		rts
 
-list_comman:	jsr	get16bit
+list_comma:	jsr	get16bit
 		jsr	find_line2
 Le03b:		lda	p1
 		cmp	p3
@@ -507,7 +507,7 @@ Le277:		ldy	#$10
 Le279:		rts
 
 mod_op:		jsr	See6c
-		beq	Le244	; hoepfully always taken
+		beq	Le244	; hopefully always taken
 		fcb	$ff	; hopefully unused
 
 Le280:		cmp	#$84
@@ -1513,7 +1513,7 @@ verb_addr_h:	rmb	$78
 		verb	$02,$00,$ffff
 		verb	$03,$ab,colon
 		verb	$04,$03,list_cmd
-		verb	$05,$03,list_comman
+		verb	$05,$03,list_comma
 		verb	$06,$03,list_all
 		verb	$07,$03,run_cmd_w_lno	; RUN w/ line #
 		verb	$08,$03,run_cmd		; RUN w/o line #
@@ -1568,7 +1568,7 @@ verb_addr_h:	rmb	$78
 		verb	$39,$f0,string_eq	; = string
 		verb	$3a,$f0,string_neq	; # string
 		verb	$3b,$cf,len_fn		; LEN(
-		verb	$3c,$56,asc_fn		; ASC(   XXX doesnt' work
+		verb	$3c,$56,asc_fn		; ASC(   XXX doesn't work
 		verb	$3d,$56,scrn_fn		; SCRN(  ???
 		verb	$3e,$56,scrn_comma	; , used in SCRN
 		verb	$3f,$55,left_paren	; (
@@ -1620,7 +1620,7 @@ verb_addr_h:	rmb	$78
 		verb	$6d,$03,$eebc		; , in VLIN	???
 		verb	$6e,$03,$eec6		; AT in VLIN	???
 		verb	$6f,$03,$ee57		; VTAB		???
-		verb	$70,$03,string_lit	; = string assginment
+		verb	$70,$03,string_lit	; = string assignment
 		verb	$71,$03,var_assign	; = numeric assignment
 		verb	$72,$aa,right_paren	; )
 		verb	$73,$ff,$ffff
@@ -1778,7 +1778,7 @@ category_table:
 		fcb	((syn_cat_04-1)/2)&$ff
 		fcb	((syn_cat_05-1)/2)&$ff
 		fcb	((syn_cat_06-1)/2)&$ff
-		fcb	((syn_cat_07-1)/2)&$ff	; numeric expressoin
+		fcb	((syn_cat_07-1)/2)&$ff	; numeric expression
 		fcb	((syn_cat_08-1)/2)&$ff
 		fcb	((syn_cat_09-1)/2)&$ff
 		fcb	((syn_cat_0a-1)/2)&$ff
@@ -1912,7 +1912,7 @@ syn_cat_18:
 		synstr	"PRINT"
 
 		fcb	$64
-		fcb	$07		; numeric expressoin
+		fcb	$07		; numeric expression
 		synstr	"IF"
 
 		fcb	$67
@@ -1923,7 +1923,7 @@ syn_cat_18:
 
 		fcb	$78		; end of rule
 		fcb	$7f		; branch "backward" one byte
-		fcb	$02		; comment characte
+		fcb	$02		; comment character
 		synstr	"REM"
 syn_cat_1a:
 
@@ -2185,7 +2185,7 @@ syn_cat_1e:
 
 		synstr1	"SCR"
 
-		fcb	$60		; unsgined integer, end of rule
+		fcb	$60		; unsigned integer, end of rule
 		synstr	","
 		fcb	$20		; (optional) unsigned integer
 		synstr	"DEL"
